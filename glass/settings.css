@@ -1,0 +1,165 @@
+/* Drawer controls use the same tinted surfaces and rims as the dashboard. */
+#shade {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#drawer {
+  width: min(472px,calc(100% - 24px));
+  padding: 23px 23px 21px;
+  color: var(--ink);
+}
+#drawer > .row {margin: 0 4px; flex: none}
+#drawer .pref-tabs {
+  flex: none;
+  margin: 19px 0 4px;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border-radius: 23px;
+  box-shadow: inset 0 1px 2px #13357614;
+  background: var(--mutefill);
+}
+#drawer .pref-tabs button {
+  color: var(--dim);
+  border-radius: 22px;
+  height: 36px;
+  font-size: 14px;
+}
+#drawer .pref-tabs button[aria-selected="true"] {
+  background: var(--selected);
+  color: var(--accent);
+  box-shadow: var(--btnshadow),inset 0 1px 1px var(--rim);
+}
+#drawer .pref-tabs button[aria-selected="false"]:hover {color: var(--ink)}
+#pref-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 10px 19px 1px;
+  margin-right: -9px;
+  scrollbar-width: thin;
+  scrollbar-color: #7293b655 transparent;
+}
+#pref-loading {text-align: center; color: var(--dim); margin: 44px 0}
+#drawer .pref-page > h3 {margin: 18px 0 8px 6px}
+#drawer .pref-page > h3:first-child {margin-top: 13px}
+#drawer .pref-speed-heading {margin: 13px 2px 6px 6px}
+#drawer .pref-speed-heading h3 {margin: 0}
+#drawer .pref-speed .pref {min-height: 44px; padding: 7px 0}
+#drawer #pref-dock-note {margin-bottom: 4px}
+#drawer #pref-dock-note + .prefnote {margin-top: 0}
+#pref-resetSpeedPosition {height: 29px; font-size: 13px; gap: 5px; padding: 0 11px}
+#pref-resetSpeedPosition .icon {width: 15px; height: 15px}
+#drawer article {padding: 0 15px}
+#drawer .pref {
+  min-height: 50px;
+  padding: 9px 0;
+  color: var(--body);
+  font-size: 14px;
+  gap: 11px;
+  font-weight: 500;
+}
+#drawer .pref > span:first-child:not(.pref-number) {flex-shrink: 0}
+#drawer .pref > input.switch {flex: none}
+#drawer .pref > input.switch:disabled {opacity: .47; cursor: default}
+#drawer .pref select, #drawer input:not(.switch), #drawer textarea {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--mutefill);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 7px 10px;
+  min-width: 0;
+  outline: none;
+  transition: background .16s,border-color .16s;
+}
+#drawer .pref select {min-width: 123px; padding: 6px 10px}
+#drawer #pref-backdrop {min-width: 144px}
+#drawer #frost-note {margin: 0; padding: 2px 0 12px; font-size: 12px; color: var(--dim)}
+#drawer .pref:has(:disabled) {cursor: default; color: var(--lo)}
+#drawer .pref input:disabled:not(.switch), #drawer textarea:disabled {opacity: .68}
+#drawer .pref input[type=range] {
+  appearance: none;
+  width: 48%;
+  height: 26px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  touch-action: pan-y;
+}
+#drawer .pref input[type=range]:focus-visible {outline: 2px solid var(--accent); outline-offset: 4px}
+#drawer input[type=range]::-webkit-slider-runnable-track {
+  border-radius: 10px;
+  height: 6px;
+  background: linear-gradient(to right, var(--blue) var(--fill), #7894ba4a var(--fill));
+  box-shadow: inset 0 1px 2px #183a6319;
+}
+#drawer input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  border-radius: 50%;
+  margin-top: -7px;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(#fff, #eff7ff);
+  border: 1px solid #286cbe26;
+  box-shadow: 0 1px 4px #143b7940, 0 2px 8px #143b791c;
+}
+#drawer input[type=range] + output {
+  text-align: right;
+  margin-left: 2px;
+  min-width: 43px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+@media (forced-colors: active) {
+  #drawer .pref input[type=range] {appearance: auto}
+}
+#drawer .pref select:focus, #drawer input:not(.switch,[type=range]):focus, #drawer textarea:focus {
+  border-color: var(--accent);
+  background: var(--mid);
+}
+#drawer .pref input[type=text], #drawer .pref textarea {width: 62%}
+#drawer .pref textarea {margin-left: auto; resize: vertical; min-height: 68px; max-height: 185px; line-height: 1.5}
+#drawer .pref-number {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  flex-shrink: 0;
+  gap: 10px;
+}
+#drawer .pref-number small {min-width: 38px; font-size: 12px; color: var(--dim)}
+#drawer .pref-number input {width: 88px; text-align: right; font-variant-numeric: tabular-nums}
+#drawer .pref-number input:invalid {border-color: var(--rose)}
+#drawer input[type=number]::-webkit-inner-spin-button {display: none}
+#drawer .pref-usb {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 15px;
+  border-radius: 17px;
+  padding: 13px 14px;
+  background: var(--tint);
+}
+#drawer .pref-usb .icon {color: var(--accent); margin-top: 2px}
+#drawer .pref-usb p {margin: 0; font-size: 13px; line-height: 1.65; color: var(--body)}
+#drawer .sheetfooter {flex: none; align-items: center; padding-top: 16px; gap: 10px}
+#drawer .sheetfooter button {min-width: 84px; flex-shrink: 0}
+#drawer .sheetfooter button:disabled {opacity: .6}
+#pref-status {
+  margin-right: auto;
+  font-size: 13px;
+  color: var(--dim);
+  max-height: 86px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+#pref-status.error {color: var(--rose)}
+#drawer #discardPrefs {padding: 0 12px}
+#drawer .pref [aria-invalid="true"] {border-color: var(--rose)}

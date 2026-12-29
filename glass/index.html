@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'nonce-__NONCE__'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>WiFiGuard 5.18</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true">
+<svg viewBox="0 0 1500 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="1" y2="0.42"><stop stop-color="#646dff"/><stop offset=".24" stop-color="#a4befe"/><stop offset=".55" stop-color="#c6ecff"/><stop offset="1" stop-color="#79e2fc"/></linearGradient>
+<linearGradient id="w1" x1=".14" y1="0" x2=".72" y2=".99"><stop stop-color="#f3ccfc"/><stop offset=".28" stop-color="#c4b2ff"/><stop offset=".53" stop-color="#847dff"/><stop offset=".82" stop-color="#3c65ff"/><stop offset="1" stop-color="#2343cb"/></linearGradient>
+<linearGradient id="w2" x1=".15" y1="0" x2=".26" y2="1"><stop stop-color="#edffff"/><stop offset=".12" stop-color="#a9f3ff"/><stop offset=".33" stop-color="#61cef9"/><stop offset=".68" stop-color="#186bfe"/><stop offset="1" stop-color="#1a31bd"/></linearGradient>
+<linearGradient id="w3" x1=".62" y1=".08" x2=".88" y2=".78"><stop stop-color="#56d3fe"/><stop offset=".45" stop-color="#2296fc"/><stop offset=".78" stop-color="#4259fe"/><stop offset="1" stop-color="#8c6cf7"/></linearGradient>
+<linearGradient id="w4" x1=".16" y1=".1" x2=".78" y2=".85"><stop stop-color="#ffc3ed"/><stop offset=".22" stop-color="#a4a6ff"/><stop offset=".63" stop-color="#6a7eff"/><stop offset="1" stop-color="#1035ce"/></linearGradient>
+<linearGradient id="w5" x1=".1" y1=".6" x2=".95" y2=".98"><stop stop-color="#30dff8"/><stop offset=".3" stop-color="#008bff"/><stop offset=".75" stop-color="#7557f6"/><stop offset="1" stop-color="#ffa5ed"/></linearGradient>
+<linearGradient id="ice" x1=".08" y1="0" x2=".94" y2=".89"><stop stop-color="#eaffff"/><stop offset=".5" stop-color="#88f2ff" stop-opacity=".82"/><stop offset="1" stop-color="#007fff" stop-opacity=".08"/></linearGradient>
+<radialGradient id="mist"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="1500" height="1000" fill="url(#sky)"/>
+<path d="M-200 435C140 400 386 236 532 -100H-200Z" fill="url(#w1)"/>
+<path d="M-135 333Q152 348 399 -75C141 145 17 115 -135 96Z" fill="url(#ice)" opacity=".76"/>
+<path d="M-175 778C90 480 273 599 665 485S987 150 1335 -95H1680V1200H-175Z" fill="url(#w2)"/>
+<path d="M-155 823C178 535 468 781 858 426S1269 12 1639 -3V1102H-155Z" fill="url(#w3)"/>
+<path d="M-23 1046C197 505 774 978 1196 351Q1368 90 1580 86V1080H-23" fill="url(#ice)"/>
+<path d="M-23 1046C197 505 774 978 1196 351Q1368 90 1580 86" stroke="#fff" stroke-width="4" opacity=".45" fill="none"/>
+<path d="M-180 141C91 206 101 462 308 627C530 804 931 702 1210 1010V1210H-180Z" fill="url(#w4)"/>
+<path d="M-180 141C91 206 101 462 308 627C530 804 931 702 1210 1010" fill="none" stroke="#fff" stroke-width="22" filter="url(#glow)" opacity=".68"/>
+<path d="M-50 446C297 715 32 807 697 971L733 1145H-100Z" fill="url(#w2)"/>
+<path d="M196 1117C381 717 746 980 1169 611C1355 449 1389 256 1594 237V1190H196" fill="url(#w2)"/>
+<path d="M327 1100C682 821 1043 1148 1387 559Q1508 345 1675 357V1100Z" fill="url(#w5)"/>
+<path d="M327 1100C682 821 1043 1148 1387 559Q1508 345 1675 357" fill="none" stroke="#8ae2ff" stroke-width="23" opacity=".86" filter="url(#glow)"/>
+<path d="M1127 1157C1325 988 1443 732 1613 719V1100Z" fill="url(#w1)" />
+<ellipse cx="728" cy="96" rx="770" ry="618" fill="url(#mist)" opacity=".46"/>
+</svg></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gem" x1=".21" y1="0" x2=".76" y2="1"><stop stop-color="#5ce4ff"/><stop offset=".35" stop-color="#259aff"/><stop offset=".8" stop-color="#1063f4"/><stop offset="1" stop-color="#1254e4"/></linearGradient>
+<linearGradient id="wifiGloss" x1=".05" y1="0" x2=".35" y2="1"><stop stop-color="#50d8ff"/><stop offset=".35" stop-color="#178dff"/><stop offset=".7" stop-color="#0368f9"/><stop offset="1" stop-color="#134add"/></linearGradient>
+<linearGradient id="gemShine" x1=".18" y1="0" x2=".71" y2="1"><stop stop-color="#fff" stop-opacity=".72"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="a1" x2="0" y2="1"><stop stop-color="var(--spark)" stop-opacity=".33"/><stop offset="1" stop-color="var(--spark)" stop-opacity=".01"/></linearGradient>
+<linearGradient id="a2" x2="0" y2="1"><stop stop-color="var(--spark2)" stop-opacity=".24"/><stop offset="1" stop-color="var(--spark2)" stop-opacity=".01"/></linearGradient>
+</defs></svg>
+<div id="stage">
+<main class="glass">
+<header class="row">
+<div class="brand row"><svg width="44" height="46" viewBox="0 0 48 50" xmlns="http://www.w3.org/2000/svg">
+<path d="M23 2Q24 1.5 26 2L42 8Q46 9 46 14C45 30 39 40 27 47Q24 49 21 47C9 40 3 30 2 14Q2 9 6 8Z" fill="url(#gem)" stroke="#ebfdff" stroke-width="1.2"/>
+<path d="M24 4L43 11C42 23 32 26 24 27C15 28 9 32 8 28Q4 20 5 12Z" fill="url(#gemShine)" opacity=".6"/>
+<path d="M11 19Q24 8 37 19M16 24Q24 17 32 24M21 29Q24 26 27 29" stroke="white" fill="none" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="34" r="1.8" fill="white"/></svg>WiFiGuard<small>5.18</small></div>
+<nav id="nav" class="capsule" aria-label="页面"></nav>
+<div class="header-end push row"><button id="admin" class="pill neutral" hidden>管理员启动</button><button id="theme" class="round" aria-label="切换深浅色" title="切换深浅色"></button><button class="round" id="settings" title="设置" aria-label="设置" data-icon="settings"></button></div>
+<div id="winControls" class="row" role="group" aria-label="窗口控制" hidden>
+<button data-op="minimize" aria-label="最小化" title="最小化"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5h12"/></svg></button>
+<button data-op="maximize" aria-label="最大化" title="最大化"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 4V3a1.5 1.5 0 0 1 1.5-1.5H13A1.5 1.5 0 0 1 14.5 3v6.5A1.5 1.5 0 0 1 13 11h-1M3 5.5h6a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 9 14.5H3A1.5 1.5 0 0 1 1.5 13V7A1.5 1.5 0 0 1 3 5.5Z"/></svg></button>
+<button data-op="close" aria-label="关闭" title="关闭"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+</div>
+</header>
+<section class="overview">
+<div class="panel state">
+<div class="statehead row">
+<div class="orb">
+<svg width="78" height="72" viewBox="0 0 84 74" aria-hidden="true">
+<g id="symbol">
+<path d="M7.8 22.6Q42 -6.4 76.2 22.6" stroke-width="10" stroke-linecap="round" fill="none"/>
+<path d="M18.9 35.1Q42 15.4 65.1 35.1" stroke-width="10" stroke-linecap="round" fill="none"/>
+<path d="M30.1 47.7Q42 37.6 53.9 47.7" stroke-width="10" stroke-linecap="round" fill="none"/>
+<circle cx="42" cy="61.2" r="6" stroke="none"/></g>
+<use href="#symbol" transform="translate(0 2)" stroke="#154acb" fill="#154acb"/>
+<use href="#symbol" stroke="#fbfdff" transform="translate(0 -1)" fill="#fbfdff"/>
+<use href="#symbol" stroke="url(#wifiGloss)" fill="#1061f9"/>
+<path d="M8 19Q42 -9 75 19M19 32Q42 13 64 32M30 45Q42 35 53 45" fill="none" stroke="#c6feff" stroke-width="1.3" stroke-linecap="round" opacity=".83"/>
+</svg></div>
+<div class="primary-summary"><div class="eyebrow row">主用网卡<span class="sep"></span><b id="primaryLabel">—</b><button class="pill switch-card push" id="switchPrimary" aria-haspopup="dialog" aria-label="切换主用网卡" title="切换 Windows 首选 Wi-Fi 网卡"><span data-icon="exchange"></span>切换</button></div>
+<button type="button" class="networkname" id="networkname" aria-haspopup="dialog" disabled>正在读取</button>
+<div class="ip row"><span class="live" id="link"><i></i>待检测</span><span class="sep"></span><span id="mainIP">—</span></div></div></div>
+<div class="stats"><div class="stat"><div class="row"><span data-icon="bars"></span>信号强度</div><b id="sig"></b></div>
+<div class="stat"><div class="row"><span data-icon="pulse"></span>网络延迟</div><b id="lat"></b></div>
+<div class="stat"><div class="row"><span data-icon="box"></span>丢包率</div><b id="loss"></b></div></div>
+</div>
+<div class="panel traffic">
+<div class="heading row"><span data-icon="pulse"></span>实时流量 <bdi id="trafficSource"></bdi><span class="time push">最近 60 秒</span></div>
+<div class="speeds row"><div class="speed row"><span class="down" data-icon="down"></span><label>下载</label><b><span id="down">—</span><small></small></b></div><div class="speed row"><span class="up" data-icon="up"></span><label>上传</label><b><span id="up">—</span><small></small></b></div></div>
+<div class="graph"><svg id="chart" viewBox="0 0 612 92" preserveAspectRatio="none"></svg><div class="ticks"><span>60 秒前</span><span>45 秒</span><span>30 秒</span><span>15 秒</span><span>现在</span></div></div>
+</div>
+<div class="panel" id="scan">
+<div class="heading row"><span data-icon="radar"></span>检测网卡<span class="chiptext" id="scoutLabel">—</span><button type="button" class="pill switch-card push" id="switchScout" aria-haspopup="dialog" aria-label="从检测网卡切换主用网卡" title="切换 Windows 首选 Wi-Fi 网卡"><span data-icon="exchange"></span>切换</button></div>
+<div id="scanLive"></div>
+</div>
+</section>
+<section class="tools">
+<div id="modes" class="capsule" aria-label="连接模式"></div>
+<div class="hint row" id="hint" aria-live="polite"></div><button id="revert" class="pill neutral" hidden>恢复优先级</button>
+<button id="rate" class="pill primary push"></button>
+<button id="stop" class="pill stop"></button>
+</section>
+<section class="list panel" id="list"></section>
+<div class="shade" id="shade">
+<aside id="drawer" class="sheet" role="dialog" aria-modal="true" aria-labelledby="prefsTitle" aria-hidden="true" inert></aside></div><div class="toast" id="toast" role="status"></div>
+<div id="veil" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="question"><h2 id="question"></h2><div id="detail"></div><div class="row" id="actions"></div></section></div>
+</main>
+<div id="windowEdges" aria-hidden="true" hidden></div>
+</div><script nonce="__NONCE__">/*SCRIPT*/</script></body></html>

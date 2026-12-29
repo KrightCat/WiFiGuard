@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'nonce-__NONCE__'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>WiFiGuard 快捷面板</title>
+<style>/*STYLE*/</style>
+</head>
+<body data-backdrop="wall" data-tone="idle">
+<main aria-label="WiFiGuard 快捷面板">
+  <header>
+    <svg class="logo" viewBox="0 0 48 50" aria-hidden="true">
+      <defs>
+        <linearGradient id="gem" x1=".21" y1="0" x2=".76" y2="1"><stop stop-color="#5ce4ff"/><stop offset=".35" stop-color="#259aff"/><stop offset=".8" stop-color="#1063f4"/><stop offset="1" stop-color="#1254e4"/></linearGradient>
+        <linearGradient id="shine" x1=".18" y1="0" x2=".71" y2="1"><stop stop-color="#fff" stop-opacity=".72"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path d="M23 2Q24 1.5 26 2L42 8Q46 9 46 14C45 30 39 40 27 47Q24 49 21 47C9 40 3 30 2 14Q2 9 6 8Z" fill="url(#gem)" stroke="#ebfdff" stroke-width="1.2"/>
+      <path d="M24 4L43 11C42 23 32 26 24 27C15 28 9 32 8 28Q4 20 5 12Z" fill="url(#shine)" opacity=".6"/>
+      <path d="M11 19Q24 8 37 19M16 24Q24 17 32 24M21 29Q24 26 27 29" stroke="white" fill="none" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="34" r="1.8" fill="white"/>
+    </svg>
+    <strong>WiFiGuard</strong>
+    <span id="status" role="status"></span>
+  </header>
+  <section aria-label="主用 Wi-Fi 与实时流量" id="card">
+    <div class="network">
+      <span class="orb">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 8q10-8.5 20 0M5.5 12q6.5-5.5 13 0M9.1 16q2.9-2.5 5.8 0M11.9 19.5h.2"/>
+          <path id="slash" d="M3 2.5l18 19"/>
+        </svg>
+      </span>
+      <div class="identity">
+        <bdi id="ssid"></bdi>
+        <div class="detail"><bdi id="adapter"></bdi><span id="mode"></span></div>
+      </div>
+      <div id="strength" title="信号强度">
+        <svg viewBox="0 0 20 16" aria-hidden="true">
+          <rect x="1" y="11" width="3" height="5" rx="1"/><rect x="6" y="8" width="3" height="8" rx="1"/>
+          <rect x="11" y="4" width="3" height="12" rx="1"/><rect x="16" y="0" width="3" height="16" rx="1"/>
+        </svg>
+        <span id="signal"></span>
+      </div>
+    </div>
+    <div id="source" hidden><span>流量来源</span><bdi id="sourceName"></bdi></div>
+    <div class="traffic" id="traffic">
+      <div class="rates" hidden>
+        <div title="下载"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+          <b id="down"></b><small></small>
+        </div>
+        <div title="上传"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+          <b id="up"></b><small></small>
+        </div>
+      </div>
+      <svg id="chart" viewBox="0 0 130 40" aria-label="下载和上传速率曲线" hidden>
+        <defs>
+          <linearGradient id="blue" x2="0" y2="1"><stop stop-color="var(--down)" stop-opacity=".34"/><stop offset="1" stop-color="var(--down)" stop-opacity=".01"/></linearGradient>
+          <linearGradient id="purple" x2="0" y2="1"><stop stop-color="var(--up)" stop-opacity=".24"/><stop offset="1" stop-color="var(--up)" stop-opacity=".02"/></linearGradient>
+        </defs>
+        <path d="M0 38H130" stroke="var(--line)"/>
+        <path id="downFill" fill="url(#blue)"/><path id="upFill" fill="url(#purple)"/>
+        <path class="line" id="downLine" stroke="var(--down)"/><path class="line" id="upLine" stroke="var(--up)"/>
+      </svg>
+      <span id="empty"></span>
+    </div>
+  </section>
+  <button id="toggle" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path id="play" d="M6 4.9Q6 2 8.6 3.6l12 7.1q2.1 1.3 0 2.6l-12 7.1Q6 22 6 19Z"/>
+      <rect id="stop" x="4" y="4" width="16" height="16" rx="3"/>
+      <path id="busy" d="M20 12a8 8 0 1 0-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <span id="label">正在读取状态…</span>
+  </button>
+  <nav aria-label="常用操作">
+    <button data-action="show"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="3"/><path d="M3 9H21M9 9V20"/></svg>打开主窗口</button>
+    <button data-action="assess" id="assess" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a10 10 0 1 1 18 0M12 14l5-5"/><circle cx="12" cy="14" r="1.8"/></svg>网络评测</button>
+    <button data-action="logs"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5M8.5 12h7M8.5 16h5"/></svg>运行日志</button>
+    <button data-action="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 4 .5-2h4l.6 2.2 2 .9 2.1-1.1 2.4 3.5-1.6 1.9.3 2.1 2.2.9-.5 3.7-2.3.3-1.4 1.9.6 2.1-3.5 1.6-1.4-1.8h-2.6L9.5 22 6 20.4l.5-2.2-1.4-1.8-2.4-.4-.5-3.7 2.1-.9.4-2.1-1.6-1.8 2.4-3.3 2.1 1Z"/><circle cx="12" cy="12" r="3.5"/></svg>设置</button>
+  </nav>
+  <footer>
+    <span id="hint"></span>
+    <button data-action="exit">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.4 5.7a9 9 0 1 0 11.2 0"/></svg>退出软件
+    </button>
+  </footer>
+</main>
+<script nonce="__NONCE__">/*SCRIPT*/</script>
+</body>
+</html>

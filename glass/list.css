@@ -1,0 +1,68 @@
+#list{display:flex;flex-direction:column;min-height:0;container-type:inline-size}
+#list .listhead,#list .thead{flex:none}
+#list .listhead{white-space:nowrap}
+#list .listhead .desc{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#list .listhead #resultStatus{display:block;flex:1}
+#list .listhead .filter{display:flex;position:relative;cursor:pointer;padding:0}
+#filters{width:152px;min-width:0;appearance:none;height:100%;border:0;color:inherit;background:transparent;font:inherit;padding:0 35px 0 17px;outline-offset:2px;border-radius:inherit;cursor:pointer;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#filters option{color:var(--ink);background:var(--dialog)}
+#list .filter>.icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+#list .listhead .field input{min-width:0}
+#list .is-scanning .icon{animation:spin 1s linear infinite}
+#list .tablearea,#list #loglist,#list .adaptgrid{position:relative;min-height:0;height:auto;max-height:none;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8299b75c transparent;margin-bottom:13px}
+#list .grid{grid-template-columns:minmax(0,2.45fr) minmax(82px,.94fr) minmax(93px,1fr) minmax(80px,.95fr) minmax(71px,.83fr) minmax(96px,1.15fr) minmax(67px,.82fr) minmax(73px,.9fr) minmax(95px,1.15fr) minmax(76px,.84fr)}
+#list .grid.board{grid-template-columns:minmax(0,2.3fr) minmax(96px,1.1fr) minmax(86px,.98fr) minmax(77px,.93fr) minmax(77px,.91fr) minmax(102px,1.15fr) minmax(78px,.92fr) minmax(84px,.98fr) minmax(76px,.91fr)}
+#list .data{min-height:55px;height:auto;padding-block:7px}
+#list .grid .source,#list .grid .ssid-value,#list .grid .name,#list .card-caption{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#list .wifi-detail-name{display:block;width:fit-content;max-width:100%;min-width:0;text-align:start;font-weight:600;cursor:pointer;border-radius:4px}
+#list .wifi-detail-name .name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:pre}
+#list .wifi-detail-name:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#list .wifi-detail-name:focus-visible{outline-offset:-1px}
+#list .data .source{font-size:14px}
+#list .data .status .row-state{white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.35;max-width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#list .status.on .row-state,#list .status.checking .row-state{display:flex;align-items:center;gap:7px}
+#list .card-caption{font-size:12px;margin-top:2px;color:var(--dim);font-weight:400}
+#list .board .rank{flex:none}
+#list .bars i:nth-child(1){height:5px}#list .bars i:nth-child(2){height:9px}#list .bars i:nth-child(3){height:13px}#list .bars i:nth-child(4){height:17px}
+#list .grid .val:not(.score){overflow:hidden;text-overflow:ellipsis}
+#list .manualcheck{flex:none}
+#list .data .ssid:has(.manualcheck){gap:8px}
+#list .data .mini:disabled:not(.keep){opacity:.55}
+#list .empty{padding:14px 24px;min-height:135px;height:100%;display:grid;place-items:center;text-align:center}
+#list .adaptgrid{padding:4px 5px 14px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+#list .adaptgrid .empty{grid-column:1/-1}
+#list .adaptgrid article{min-width:0;min-height:252px;height:auto;padding:22px 25px}
+#list .adaptgrid article>.row{gap:10px;white-space:nowrap}
+#list .adaptgrid article>.row .status{flex:none}
+#list .adaptgrid article>.row .icon{width:24px;height:24px}
+#list .adaptgrid h2{margin:0;font-size:19px;min-width:0;text-overflow:ellipsis;overflow:hidden}
+#list .adaptgrid p{margin:7px 0 16px;font-size:13.5px;overflow-wrap:anywhere}
+#list .adapter-values{display:grid;grid-template-columns:85px minmax(0,1fr);gap:7px;font-size:14px;border-top:1px solid var(--line);padding-top:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#list .adapter-values>*:nth-child(odd){color:var(--dim)}
+#list .adapter-actions{gap:10px;margin-top:18px;flex-wrap:wrap}
+#list .adapter-actions .pill{height:36px;font-size:14px;color:var(--accent)}
+#list .adapter-actions .restart-card:disabled{color:var(--dim)}
+.channel-status,.channel-alert{color:var(--accent);font-weight:600}
+.channel-status{font-size:13px}
+#list .adapter-actions .icon{width:16px;height:16px}
+#list #loglist{user-select:text;overflow-wrap:anywhere;scrollbar-gutter:stable}
+#list #loglist .line{height:auto;min-height:47px;gap:15px;font-size:14px;line-height:1.6;align-items:flex-start;padding:12px 14px;white-space:pre-wrap}
+#list #loglist .line .icon{width:16px;height:16px;margin-top:3px}
+#list #loglist .line time{flex:none;font-variant-numeric:tabular-nums}
+#detail .reading-history .hrow{grid-template-columns:1.45fr 1fr .9fr 1.24fr .63fr;gap:7px;line-height:1.55}
+#detail .reading-history small{color:var(--dim);grid-column:1/-1;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+#detail .reading-history .hrow.head{position:sticky;top:0;background:var(--sheet);backdrop-filter:blur(16px);border-radius:10px;padding-block:7px}
+#question{overflow-wrap:anywhere}
+@container (max-width:1130px){
+ #list .listhead{gap:7px}
+ #list .listhead #measureHint{display:none}
+ #list .grid{padding-inline:10px;column-gap:7px}
+ #list .grid .val{font-size:13px}
+ #list .grid .val small{font-size:11px;margin-left:3px}
+}
+body.compact #list .data{min-height:49px;padding-block:5px}
+body.compact #list .tablearea{margin-bottom:8px}
+body.compact #list .adaptgrid article{padding-block:16px}
+body.compact #list .adaptgrid p{margin-bottom:10px}
+body.compact #list .adapter-actions{margin-top:12px}
+body.compact #list .adaptgrid .adapter-values{padding-top:10px}
