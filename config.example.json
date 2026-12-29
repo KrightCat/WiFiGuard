@@ -1,0 +1,11 @@
+{
+  "primary_interface": "",
+  "scout_interface": "",
+  "ssid_filter": "",
+  "trusted_open_ssids": [],
+  "protected_hotspot_ssids": [],
+  "game_processes": [],
+  "tunnel_interface": "",
+  "tunnel_description": "",
+  "manual_download_enabled": 0
+}
